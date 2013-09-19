@@ -1,1 +1,1 @@
-Welcome to the sundown wiki!
+Welcome to the Hoedown wiki!
