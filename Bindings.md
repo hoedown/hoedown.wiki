@@ -4,5 +4,5 @@ to use this instead of Sundown.
 
 Feel free to add any Hoedown bindings you make here.
 
-For a list of Sundown's bindings, checkout [its
+For a list of Sundown's bindings, check out [it's
 official repo](https://github.com/vmg/sundown).
