@@ -1,5 +1,5 @@
 Hoedown doesn't have any binding yet. When it's
-mature enough we'll try to convince Redcarpet
+mature enough, we'll try to convince Redcarpet
 to use this instead of Sundown.
 
 Feel free to add any Hoedown bindings you make here.
