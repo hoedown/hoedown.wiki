@@ -6,3 +6,5 @@ Feel free to add any Hoedown bindings you make here.
 
 For a list of Sundown's bindings, check out [its
 official repo](https://github.com/vmg/sundown).
+
+ * [Perl5](https://metacpan.org/release/Text-Markdown-Hoedown)
