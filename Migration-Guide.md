@@ -2,7 +2,7 @@ Hoedown's API has been greatly improved from Sundown's.
 
 Every function in Hoedown has been namespaced -- prefixed with `hoedown_` and the module name, e.g.,
 
-| Before               | After                     |
+| Sundown              | Hoedown                   |
 |----------------------|---------------------------|
 | `struct buf`         | `hoedown_buffer`          |
 | `bufgrow`            | `hoedown_buffer_grow`     |
@@ -11,14 +11,14 @@ Every function in Hoedown has been namespaced -- prefixed with `hoedown_` and th
 
 This includes enums, all enums are now namespaced, e.g.,
 
-| Before               | After                     |
+| Sundown              | Hoedown                   |
 |----------------------|---------------------------|
 | `MKDA_NOT_AUTOLINK`  | `HOEDOWN_AUTOLINK_NONE`   |
 | `MKDEXT_FENCED_CODE` | `HOEDOWN_EXT_FENCED_CODE` |
 
 The API also underwent changes to improve consistency, e.g.,
 
-| Before               | After                      |
+| Sundown              | Hoedown                    |
 |----------------------|----------------------------|
 | `bufnew`             | `hoedown_buffer_new`       |
 | `bufrelease`         | `hoedown_buffer_free`      |
