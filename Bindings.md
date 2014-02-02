@@ -1,4 +1,5 @@
 - [Apache](https://github.com/kjdev/apache-mod-hoedown)
-- [Perl 5](https://metacpan.org/release/Text-Markdown-Hoedown)
+- [Elixir](https://github.com/devinus/markdown)
 - [Go](https://github.com/kentaro/go-hoedown)
+- [Perl 5](https://metacpan.org/release/Text-Markdown-Hoedown)
 - [Python](https://github.com/hhatto/python-hoedown)
