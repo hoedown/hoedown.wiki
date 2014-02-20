@@ -28,3 +28,6 @@ The API also underwent changes to improve consistency, e.g.,
 | `sd_markdown_free`   | `hoedown_document_free`    |
 | `sd_autolink_issafe` | `hoedown_autolink_is_safe` |
 | `sdhtml_is_tag`      | `hoedown_html_is_tag`      |
+
+Also, all the instance functions accept the instance as the first parameter.  
+See [Getting Started](Getting-Started) for an example.
