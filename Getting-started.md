@@ -38,9 +38,9 @@ hoedown_html_renderer_free(renderer);
 
 ## Using extensions
 
-By default, Hoedown parses pure Markdown. You can make it recognize several *extensions* such as tables, autolinking, footnotes...
+By default Hoedown parses pure Markdown, but it's able to recognize several *extensions* such as tables, autolinking, footnotes...
 
-You can do this by passing a combination of [`hoedown_extensions`](https://github.com/hoedown/hoedown/blob/master/src/document.h#L17) when creating the parser:
+You can enable them by passing a combination of [`hoedown_extensions`](https://github.com/hoedown/hoedown/blob/master/src/document.h#L17) when creating the parser:
 
 ``` c
 unsigned int extensions = HOEDOWN_EXT_TABLES | HOEDOWN_EXT_UNDERLINE;
@@ -58,6 +58,6 @@ hoedown_renderer *renderer = hoedown_html_renderer_new(flags, 0);
 
 ## Other things...
 
-Hoedown can do more! To create a custom renderer, use the included autolinker, escaping functions, JSON output, etc. see the [full API]().
+Hoedown can do more! To create a custom renderer, use the included autolinker, escaping functions, JSON output, etc. see the [full API](#).
 
 <!-- TODO: link pending -->
