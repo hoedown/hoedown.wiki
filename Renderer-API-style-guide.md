@@ -82,3 +82,7 @@ then it may point to a valid, empty buffer.
 
 A non-null buffer pointer always points to a *valid buffer* (where
 "valid buffer" means `data` points to `size` valid characters).
+
+#### Required parameters
+
+TODO
