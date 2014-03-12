@@ -1,4 +1,4 @@
-*FIXME: Make Hoedown actually follow this, and remove that fixme.*
+*FIXME: Make Hoedown actually follow this, and remove that fixme.*  
 *FIXME: Write Renderer authoring style guide, API style guide and reference this from there.*
 
 This style guide marks some guidelines on the signatures, nullability
