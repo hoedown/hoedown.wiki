@@ -3,3 +3,4 @@
 - [Go](https://github.com/kentaro/go-hoedown)
 - [Perl 5](https://metacpan.org/release/Text-Markdown-Hoedown)
 - [Python](https://github.com/hhatto/python-hoedown)
+- [PHP](https://github.com/kjdev/php-ext-hoedown)
