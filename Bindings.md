@@ -6,3 +6,4 @@
   - [Hoep](https://github.com/Anomareh/Hoep)
   - [python-hoedown](https://github.com/hhatto/python-hoedown)
 - [PHP](https://github.com/kjdev/php-ext-hoedown)
+- [Node.JS](https://github.com/hoedown/node-hoedown)
