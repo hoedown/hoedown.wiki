@@ -7,3 +7,4 @@
   - [python-hoedown](https://github.com/hhatto/python-hoedown)
 - [PHP](https://github.com/kjdev/php-ext-hoedown)
 - [Node.JS](https://github.com/hoedown/node-hoedown)
+- [LuaJIT](https://github.com/torch/sundown-ffi/tree/hoedown)
