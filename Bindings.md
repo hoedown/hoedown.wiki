@@ -1,6 +1,7 @@
 - [Apache](https://github.com/kjdev/apache-mod-hoedown)
 - [Elixir](https://github.com/devinus/markdown)
 - [Go](https://github.com/kentaro/go-hoedown)
+- [Nimrod](https://github.com/gradha/midnight_dynamite)
 - [Perl 5](https://metacpan.org/release/Text-Markdown-Hoedown)
 - Python
   - [Hoep](https://github.com/Anomareh/Hoep)
