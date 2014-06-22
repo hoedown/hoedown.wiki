@@ -1,14 +1,15 @@
 *FIXME: Make Hoedown actually follow this, and remove that fixme.*  
-*FIXME: Write Renderer authoring style guide, API style guide and reference this from there.*
+*FIXME: Write "Writing a renderer", "API structure", "Renderer callbacks" and reference this from there. Maybe organize the starter page too.
 
 This style guide marks some guidelines on the signatures, nullability
 and mutability of renderers, renderer callbacks and their arguments.
 
 ## The `hoedown_renderer` struct
 
-The first field is always `void *opaque`, which is passed to the callbacks.
+You can see its definition in `document.h`, and its fields are described below, in order.
 
-Then the callbacks follow. They must be sorted in three categories:
+The first field is always `void *opaque`, which is passed to the callbacks.  
+Then the callbacks follow. They must be sorted in three categories, in order:
 
   * **Block-level callbacks** can contain span and low-level callbacks.
     Sometimes they can contain other blocks.
@@ -27,19 +28,40 @@ Then the callbacks follow. They must be sorted in three categories:
 
     They aren't usually mapped to any HTML tag, they count as text nodes.
 
-The categories should be placed in the order they appear above.
+  * **Miscellaneous callbacks**. At this time, a "header" callback that outputs
+    at the start of the rendered output, and a "footer" that outputs at the end.
 
-Then, *child* callbacks (callbacks that are always found inside a *parent*
-callback) should be placed immediately after the parent callback, provided
-they are in the same category.
+Note: Then, *child* callbacks (callbacks that are always found inside a *parent*
+callback) should be placed immediately after the parent callback, as long as
+they're in the same category. As an example, `table_row` is a child of `table`,
+and `table_cell` is a child of `table_row`, therefore the correct order of
+declaration is: `table`, then `table_row`, and finally `table_cell`.
+
+**All the callbacks must be provided**, except the miscellaneous callbacks.  
+The parser doesn't check that a callback is set before calling it.
+
+If there's some callback that is not supported by your renderer, you should
+just return 0 from within that callback. Doing so will output the original
+Markdown source instead, as if the element hadn't been parsed (see "Return
+value" below).
+
+If the feature you don't support is associated with an extension, document it.
 
 ## Callbacks
+
+Following is a sample callback signature, whose parts will be discussed below.  
+You can find information about a specific callback (purpose, parameters, etc.) in the [Renderer callbacks](renderer-callbacks) page.
 
 *FIXME: add image*
 
 ### Return value
 
-The callbacks should always have `void` as return value.
+The callbacks should always have `int` as return value.
+Callbacks usually return a non-zero value.
+
+However, on span-level callbacks, returning `0` signals the parser
+to rewind and output the Markdown source verbatim, as if it had never
+been parsed.
 
 ### Identifier
 
@@ -71,7 +93,7 @@ The arguments should match the following pattern:
 
   * Finally, the `void *opaque` pointer.
 
-Please note that, apart from `ob` and `opaque`, anything else is required.
+Please note that, apart from `ob` and `opaque`, anything else doesn't need to be present.
 An example can be found in `hrule`, which has signature `void hrule(hoedown_buffer *ob, void *opaque)`.
 
 #### Initialization
@@ -82,7 +104,3 @@ then it may point to a valid, empty buffer.
 
 A non-null buffer pointer always points to a *valid buffer* (where
 "valid buffer" means `data` points to `size` valid characters).
-
-#### Required parameters
-
-TODO
