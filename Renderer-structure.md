@@ -1,5 +1,5 @@
 *FIXME: Make Hoedown actually follow this, and remove that fixme.*  
-*FIXME: Write "Writing a renderer", "API structure", "Renderer callbacks" and reference this from there. Maybe organize the starter page too.
+*FIXME: Write "Writing a renderer", "API reference", "Renderer callbacks" and reference this from there. Maybe organize the starter page too.
 
 This style guide marks some guidelines on the signatures, nullability
 and mutability of renderers, renderer callbacks and their arguments.
@@ -37,6 +37,9 @@ they're in the same category. As an example, `table_row` is a child of `table`,
 and `table_cell` is a child of `table_row`, therefore the correct order of
 declaration is: `table`, then `table_row`, and finally `table_cell`.
 
+Note: "Raw" callbacks (`block_html` and `inline_html`) should be declared at the
+end of their respective categories.
+
 **All the callbacks must be provided**, except the miscellaneous callbacks.  
 The parser doesn't check that a callback is set before calling it.
 
@@ -56,12 +59,12 @@ You can find information about a specific callback (purpose, parameters, etc.) i
 
 ### Return value
 
-The callbacks should always have `int` as return value.
-Callbacks usually return a non-zero value.
+The callbacks should always have `void` as return value.  
+The only exception are span-level callbacks, which return `int`.  
+These callbacks will usually return a non-zero value.
 
-However, on span-level callbacks, returning `0` signals the parser
-to rewind and output the Markdown source verbatim, as if it had never
-been parsed.
+However, returning `0` signals the parser to rewind and output
+the Markdown source verbatim, as if it had never been parsed.
 
 ### Identifier
 
@@ -71,8 +74,8 @@ lowercase letters (`[a-z]`), separated by underscores (`_`).
 The name should be structured. If a callback is a child of another
 callback, its first words should match those of the parent callback.
 
-Example: `table_row` is always produced inside of `table`, therefore
-`table_row` should start with `table`.
+Example: `table_row` is always produced inside of `table`, and so
+its identifier starts with `table_`.
 
 ### Arguments
 
