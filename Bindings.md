@@ -9,3 +9,4 @@
 - Python
   - [Hoep](https://github.com/Anomareh/Hoep)
   - [python-hoedown](https://github.com/hhatto/python-hoedown)
+- [Rust](http://doc.rust-lang.org/rustdoc/html/markdown/)
