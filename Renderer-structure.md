@@ -1,5 +1,4 @@
-*FIXME: Make Hoedown actually follow this, and remove that fixme.*  
-*FIXME: Write "Writing a renderer", "API reference", "Renderer callbacks" and reference this from there. Maybe organize the starter page too.
+<!-- FIXME: Write "Writing a renderer", "API reference", "Renderer callbacks" and reference this from there. Maybe organize the starter page too. -->
 
 This style guide marks some guidelines on the signatures, nullability
 and mutability of renderers, renderer callbacks and their arguments.
@@ -37,25 +36,18 @@ they're in the same category. As an example, `table_row` is a child of `table`,
 and `table_cell` is a child of `table_row`, therefore the correct order of
 declaration is: `table`, then `table_row`, and finally `table_cell`.
 
-Note: "Raw" callbacks (`block_html` and `inline_html`) should be declared at the
+Note: "Raw" callbacks (`blockhtml` and `raw_html`) should be declared at the
 end of their respective categories.
 
-**All the callbacks must be provided**, except the miscellaneous callbacks.  
-The parser doesn't check that a callback is set before calling it.
-
-If there's some callback that is not supported by your renderer, you should
-just return 0 from within that callback. Doing so will output the original
-Markdown source instead, as if the element hadn't been parsed (see "Return
-value" below).
-
-If the feature you don't support is associated with an extension, document it.
+If a callback is `NULL`, that feature will not be parsed, even if it
+has been requested via extension flags.
 
 ## Callbacks
 
 Following is a sample callback signature, whose parts will be discussed below.  
 You can find information about a specific callback (purpose, parameters, etc.) in the [Renderer callbacks](renderer-callbacks) page.
 
-*FIXME: add image*
+<!-- FIXME: add image* -->
 
 ### Return value
 
@@ -63,8 +55,8 @@ The callbacks should always have `void` as return value.
 The only exception are span-level callbacks, which return `int`.  
 These callbacks will usually return a non-zero value.
 
-However, returning `0` signals the parser to rewind and output
-the Markdown source verbatim, as if it had never been parsed.
+However, returning `0` signals the parser to rewind and
+output the source verbatim, as if it had never been parsed.
 
 ### Identifier
 
@@ -72,7 +64,7 @@ The identifier should be a series of words, each word consisting of
 lowercase letters (`[a-z]`), separated by underscores (`_`).
 
 The name should be structured. If a callback is a child of another
-callback, its first words should match those of the parent callback.
+callback, its first words should match those of the top parent callback.
 
 Example: `table_row` is always produced inside of `table`, and so
 its identifier starts with `table_`.
@@ -81,23 +73,25 @@ its identifier starts with `table_`.
 
 The arguments should match the following pattern:
 
-  * `hoedown_buffer* ob` points to the buffer where the callback's
+ 1. `hoedown_buffer* ob` points to the buffer where the callback's
     output should be written. It is assumed to be non-null.
 
-  * Any input parameters. Unless they are passed by value, they are
+ 2. Any input parameters. Unless they are passed by value, they are
     marked `const` and must not be modified. They consist of:
 
     * `hoedown_buffer* content` points to the content of the callback.
       Omitted if the callback cannot contain other blocks. If present,
       it must be non-null (but may be empty).
-    * Any *required* buffer parameters (they must never be null).
+    * Any *required* buffer parameters (they must never be null), such as `text`.
     * Any *optional* buffer parameters (they can be null).
     * Other non-buffer parameters (flags, numeric values, ...).
 
-  * Finally, the `void *opaque` pointer.
+ 3. Finally, the `const hoedown_renderer_data *data` pointer. This struct gives
+    access to the `void* opaque` pointer in the renderer, the `hoedown_internal *doc`
+    handler and additional side parameters.
 
-Please note that, apart from `ob` and `opaque`, anything else doesn't need to be present.
-An example can be found in `hrule`, which has signature `void hrule(hoedown_buffer *ob, void *opaque)`.
+Please note that, other than `ob` and `data`, anything else needn't be present.
+An example can be found in `hrule`, which has signature `void hrule(hoedown_buffer *ob, const hoedown_renderer_data *data)`
 
 #### Initialization
 
