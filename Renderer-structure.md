@@ -77,11 +77,17 @@ The arguments should match the following pattern:
     output should be written. It is assumed to be non-null.
 
  2. Any input parameters. Unless they are passed by value, they are
-    marked `const` and must not be modified. They consist of:
+    marked `const` and must not be modified. They consist of (in that order):
 
     * `hoedown_buffer* content` points to the content of the callback.
       Omitted if the callback cannot contain other blocks. If present,
       it must be non-null (but may be empty).
+
+      **Important:** `content` is the only parameter that can have
+      *rendered output*, i.e. output coming from other callbacks. All
+      other parameters only have data coming (directly or indirectly)
+      from the Markdown source.
+
     * Any *required* buffer parameters (they must never be null), such as `text`.
     * Any *optional* buffer parameters (they can be null).
     * Other non-buffer parameters (flags, numeric values, ...).
