@@ -1,7 +1,9 @@
 - [Apache](https://github.com/kjdev/apache-mod-hoedown)
 - [Elixir](https://github.com/devinus/markdown)
 - [Go](https://github.com/kentaro/go-hoedown)
-- [LuaJIT](https://github.com/torch/sundown-ffi/tree/hoedown)
+- LuaJIT
+  - [sundown-ffi](https://github.com/torch/sundown-ffi/tree/hoedown)
+  - [lua-resty-hoedown](https://github.com/bungle/lua-resty-hoedown)
 - [Nimrod](https://github.com/gradha/midnight_dynamite)
 - [Node.JS](https://github.com/hoedown/node-hoedown)
 - [Perl 5](https://metacpan.org/release/Text-Markdown-Hoedown)
