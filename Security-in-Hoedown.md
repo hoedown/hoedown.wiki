@@ -12,7 +12,7 @@ Hoedown must be able to render *any* input, no matter the flags or renderer used
 
 Hoedown must never leave its internal state modified in a way that affects the next render output.
 
-Please note: this section only applies to the parser and the officially maintained renderers; crashes or leaks can occur in a custom renderer and Hoedown provides no protection against that.
+Please note: this section applies only to the parser and officially maintained renderers; crashes or leaks can occur in a custom renderer and Hoedown provides no protection against that.
 
 
 ## Client-side security
