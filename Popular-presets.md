@@ -1,7 +1,5 @@
 This is a community-contributed page which documents Markdown setups of popular sites.
 
-TODO
-
 ## GitHub
 
 [Official documentation](https://help.github.com/articles/github-flavored-markdown).
