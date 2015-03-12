@@ -8,7 +8,7 @@ Assuming that:
   - input is restricted to a reasonable length
   - security parameters (currently `max_nesting`) are set as necessary
 
-Hoedown must be able to render *any* input, no matter the flags or renderer used, without segfaulting, leaking, reserving excessive memory, or entering in infinite loops.
+Hoedown must be able to render *any* input, no matter the flags or renderer used, without segfaulting, leaking, reserving excessive memory, entering in infinite loops, or even blocking for a long time.
 
 Hoedown must never leave its internal state modified in a way that affects the next render output.
 
