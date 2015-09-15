@@ -12,4 +12,5 @@
   - [Hoep](https://github.com/Anomareh/Hoep)
   - [python-hoedown](https://github.com/hhatto/python-hoedown)
 - [Rust](https://github.com/blaenk/hoedown) (and [this](http://doc.rust-lang.org/rustdoc/html/markdown/))
+- [Swift](https://github.com/njdehoog/swift-hoedown)
 - [Tcl](https://github.com/apnadkarni/hoedown/tree/vc6-compatibility)
