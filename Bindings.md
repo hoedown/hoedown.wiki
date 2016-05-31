@@ -4,7 +4,7 @@
 - LuaJIT
   - [sundown-ffi](https://github.com/torch/sundown-ffi/tree/hoedown)
   - [lua-resty-hoedown](https://github.com/bungle/lua-resty-hoedown)
-- [Nimrod](https://github.com/gradha/midnight_dynamite)
+- [Nim](https://github.com/Varriount/midnight_dynamite)
 - [Node.JS](https://github.com/hoedown/node-hoedown)
 - [Perl 5](https://metacpan.org/release/Text-Markdown-Hoedown)
 - [PHP](https://github.com/kjdev/php-ext-hoedown)
