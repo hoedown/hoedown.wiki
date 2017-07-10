@@ -6,6 +6,7 @@
   - [lua-resty-hoedown](https://github.com/bungle/lua-resty-hoedown)
 - [Nim](https://github.com/Varriount/midnight_dynamite)
 - [Node.JS](https://github.com/hoedown/node-hoedown)
+- [openFrameworks](https://github.com/OMGROFL/ofxHoedown)
 - [Perl 5](https://metacpan.org/release/Text-Markdown-Hoedown)
 - [PHP](https://github.com/kjdev/php-ext-hoedown)
 - Python
