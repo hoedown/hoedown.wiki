@@ -15,6 +15,8 @@
   - [python-hoedown](https://github.com/hhatto/python-hoedown)
 - [Racket](https://gist.github.com/greghull/960fe4c62933ceab167e)
 - [Rust](https://github.com/blaenk/hoedown) (and [this](http://doc.rust-lang.org/rustdoc/html/markdown/))
+- Smalltalk
+  - [Phoedown](https://github.com/PierceNg/Phoedown) for Pharo
 - [Swift](https://github.com/njdehoog/swift-hoedown)
 - [Tcl](https://github.com/apnadkarni/hoedown/tree/vc6-compatibility)
 - [Vala](https://github.com/RedHatter/hoedown-vala)
