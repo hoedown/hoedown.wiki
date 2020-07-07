@@ -13,6 +13,7 @@
 - Python
   - [Hoep](https://github.com/Anomareh/Hoep)
   - [python-hoedown](https://github.com/hhatto/python-hoedown)
+  - [misaka](https://github.com/FSX/misaka)
 - [Racket](https://gist.github.com/greghull/960fe4c62933ceab167e)
 - [Rust](https://github.com/blaenk/hoedown) (and [this](http://doc.rust-lang.org/rustdoc/html/markdown/))
 - Smalltalk
